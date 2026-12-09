@@ -338,7 +338,7 @@ window.CONTENT = {
       skills: { eyebrow: { tr: "Yetenekler", en: "Skills" }, title: { tr: "Kullandığım araçlar", en: "What I work with" } },
       experience: { eyebrow: { tr: "Deneyim", en: "Experience" }, title: { tr: "Çalıştığım yerler", en: "Where I've worked" } },
       education: { eyebrow: { tr: "Eğitim", en: "Education" }, title: { tr: "Okul ve bitirme tezi", en: "School and thesis" } },
-      projects: { eyebrow: { tr: "Projeler", en: "Projects" }, title: { tr: "Seçili işler", en: "Selected work" } },
+      projects: { eyebrow: { tr: "Projeler", en: "Projects" }, title: { tr: "Geliştirdiklerim", en: "What I've built" } },
       achievements: { eyebrow: { tr: "Başarılar", en: "Achievements" }, title: { tr: "Sertifikalar ve başarılar", en: "Certificates and awards" } },
       blog: { eyebrow: { tr: "Notlar", en: "Notes" }, title: { tr: "Yazdıklarım", en: "Writing" } },
       contact: { eyebrow: { tr: "İletişim", en: "Contact" }, title: { tr: "Birlikte çalışalım", en: "Let's work together" } }
