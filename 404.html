@@ -1,60 +1,50 @@
 <!DOCTYPE html>
-<!--
-  404 sayfası: GitHub Pages, olmayan bir adres açılınca bu dosyayı otomatik gösterir.
-  Adres derinliği değişebileceği için dosya yolları "/" ile başlar (siteyi kökten ara).
--->
 <html lang="tr">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>404 | Utku</title>
+  <title>404 — Sayfa bulunamadı</title>
   <meta name="robots" content="noindex">
-
-  <!-- Tema "çakması"nı önlemek için: sayfa çizilmeden önce kayıtlı/cihaz temasını uygula -->
+  <!-- Not: 404 sayfası her adreste açılabildiği için yollar "/" ile başlıyor (site kökü). -->
+  <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
   <script>
     (function () {
-      var theme = null;
-      try { theme = localStorage.getItem('theme'); } catch (e) {}
-      if (!theme) {
-        theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-      }
-      document.documentElement.setAttribute('data-theme', theme);
+      var d = document.documentElement, t = null, l = null;
+      try { t = localStorage.getItem("site-theme"); l = localStorage.getItem("site-lang"); } catch (e) {}
+      if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      d.setAttribute("data-theme", t);
+      if (l) d.setAttribute("lang", l);
+      d.classList.add("js");
     })();
   </script>
-
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233B2F2A'/%3E%3Ctext x='32' y='46' font-family='Arial,sans-serif' font-size='40' font-weight='700' text-anchor='middle' fill='%23E08A5C'%3EU%3C/text%3E%3C/svg%3E">
-  <link rel="stylesheet" href="/style.css?v=079e13f4">
-  <script src="/script.js?v=22b79789" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="/css/style.css?v=3ac91c6a">
+  <script src="/js/content.js?v=2c2b45e3" defer></script>
+  <script src="/js/main.js?v=0bdd1cf1" defer></script>
 </head>
-<body>
-
+<body data-page="404">
   <header class="site-header">
-    <div class="container header-inner">
+    <div class="header-inner">
+      <a class="brand" href="/" data-slot="brand"></a>
       <div class="controls">
-        <div class="lang-switch" role="group" aria-label="Language">
+        <div class="lang-switch" role="group" aria-label="Dil seçimi">
           <button type="button" data-lang="tr">TR</button>
           <button type="button" data-lang="en">EN</button>
         </div>
-        <button type="button" class="theme-btn" id="theme-toggle"
-                data-i18n-label="theme.toggle"></button>
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Temayı değiştir"></button>
       </div>
     </div>
   </header>
 
-  <main>
-    <div class="notfound">
+  <main id="main" class="notfound">
+    <div class="container">
       <p class="notfound-code" aria-hidden="true">404</p>
-      <h1 data-i18n="notfound.title"></h1>
-      <p data-i18n="notfound.text"></p>
-      <a class="btn" href="/" data-i18n="notfound.back"></a>
+      <h1 data-ui="notFoundTitle">Bu sayfa bulunamadı</h1>
+      <p data-ui="notFoundText">Aradığın sayfa taşınmış ya da hiç var olmamış olabilir.</p>
+      <a class="btn btn-primary" href="/" data-ui="notFoundBack">Ana sayfaya dön</a>
     </div>
   </main>
-
-  <footer class="site-footer">
-    <div class="container">
-      <p>&copy; <span id="year"></span> Utku</p>
-    </div>
-  </footer>
-
 </body>
 </html>

@@ -1,235 +1,120 @@
 <!DOCTYPE html>
-<!-- lang özelliği script.js tarafından seçilen dile göre güncellenir -->
 <html lang="tr">
 <head>
-  <meta charset="UTF-8">
-  <!-- Mobil cihazlarda sayfanın ekran genişliğine uyması için gerekli -->
+  <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Utku | Portfolyo</title>
-  <meta name="description" content="Utku - Computer Engineering Student">
 
-  <!-- Paylaşım önizlemesi (WhatsApp, LinkedIn vb. linki gösterirken kullanır) -->
-  <meta property="og:title" content="Utku | Portfolyo">
-  <meta property="og:description" content="Computer Engineering Student - Python, Flutter, LLM, Image Processing">
+  <!-- SEO: Arama motorları ve paylaşım önizlemeleri JavaScript çalıştırmadan buraya bakar.
+       Bu yüzden bu etiketleri burada elle doldur (README'de anlatıldı). -->
+  <title>Utku Dayıoğlu — Portfolyo</title>
+  <meta name="description" content="Utku Dayıoğlu — Bilgisayar Mühendisliği son sınıf öğrencisi. Projelerim, deneyimlerim ve iletişim bilgilerim.">
   <meta property="og:type" content="website">
+  <meta property="og:title" content="Utku Dayıoğlu — Portfolyo">
+  <meta property="og:description" content="Bilgisayar Mühendisliği son sınıf öğrencisi. Projelerim, deneyimlerim ve iletişim bilgilerim.">
   <meta property="og:url" content="https://utku-dayioglu.github.io/">
-  <!-- Görsel adresi tam (https://...) olmalı; paylaşım uygulamaları göreli adresi bulamaz -->
-  <meta property="og:image" content="https://utku-dayioglu.github.io/og-image.png">
+  <meta property="og:image" content="https://utku-dayioglu.github.io/assets/images/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Utku - Computer Engineering Student">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="theme-color" content="#F3EAD9">
+  <meta name="theme-color" content="#F3EAD9" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#241B17" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
 
-  <!-- Sekme simgesi: ayrı dosya yerine SVG'yi doğrudan buraya gömdük (koyu kahve zemin, terrakota U) -->
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233B2F2A'/%3E%3Ctext x='32' y='46' font-family='Arial,sans-serif' font-size='40' font-weight='700' text-anchor='middle' fill='%23E08A5C'%3EU%3C/text%3E%3C/svg%3E">
-
-  <!-- Tema "çakması"nı önlemek için: sayfa çizilmeden ÖNCE kayıtlı/cihaz temasını uygularız -->
+  <!-- Sayfa çizilmeden önce kayıtlı tema/dili uygula: açılışta renk "yanıp sönmesin" -->
   <script>
     (function () {
-      var theme = null;
-      try { theme = localStorage.getItem('theme'); } catch (e) {}
-      if (!theme) {
-        theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-      }
-      document.documentElement.setAttribute('data-theme', theme);
+      var d = document.documentElement, t = null, l = null;
+      try { t = localStorage.getItem("site-theme"); l = localStorage.getItem("site-lang"); } catch (e) {}
+      if (!t) t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      d.setAttribute("data-theme", t);
+      if (l) d.setAttribute("lang", l);
+      d.classList.add("js");
     })();
   </script>
 
-  <!-- ?v=... dosya değişince otomatik güncellenir (commit anında); tarayıcı eski kopyayı kullanmasın diye -->
-  <link rel="stylesheet" href="style.css?v=079e13f4">
-  <!-- defer: HTML tamamen okunduktan sonra çalışır, bu yüzden elemanları bulabilir -->
-  <script src="script.js?v=22b79789" defer></script>
+  <!-- Yazı tipleri: başlıklar Fraunces, metin Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap">
+
+  <link rel="stylesheet" href="css/style.css?v=3ac91c6a">
+  <script src="js/content.js?v=2c2b45e3" defer></script>
+  <script src="js/carousel.js?v=94296e0d" defer></script>
+  <script src="js/main.js?v=0bdd1cf1" defer></script>
 </head>
 <body>
+  <a class="skip-link" href="#main" data-ui="skip">İçeriğe geç</a>
 
-  <!-- Klavyeyle gezenler için: Tab'a basınca çıkar, menüyü atlayıp içeriğe götürür -->
-  <a class="skip-link" href="#top" data-i18n="skip"></a>
-
-  <!-- Üst alan: isim, menü ve ayar butonları -->
+  <!-- ÜST MENÜ (sabit) -->
   <header class="site-header">
-    <div class="container header-inner">
-      <nav class="nav" aria-label="Main">
-        <a href="#about" data-i18n="nav.about"></a>
-        <a href="#skills" data-i18n="nav.skills"></a>
-        <a href="#experience" data-i18n="nav.experience"></a>
-        <a href="#projects" data-i18n="nav.projects"></a>
-        <a href="#contact" data-i18n="nav.contact"></a>
+    <div class="header-inner">
+      <a class="brand" href="#top" data-slot="brand"></a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Ana menü">
+        <ul data-slot="nav"></ul>
       </nav>
 
       <div class="controls">
-        <!-- Dil geçişi: aktif olan buton script.js ile işaretlenir -->
-        <div class="lang-switch" role="group" aria-label="Language">
+        <div class="lang-switch" role="group" data-ui-label="langLabel" aria-label="Dil seçimi">
           <button type="button" data-lang="tr">TR</button>
           <button type="button" data-lang="en">EN</button>
         </div>
-        <!-- Tema butonu: simgesi script.js ile değişir -->
-        <button type="button" class="theme-btn" id="theme-toggle"
-                data-i18n-label="theme.toggle"></button>
+        <button type="button" class="icon-btn" id="theme-toggle" data-ui-label="themeToggle" aria-label="Temayı değiştir"></button>
+        <button type="button" class="icon-btn menu-btn" id="menu-toggle" aria-controls="site-nav" aria-expanded="false" data-ui-label="menu" aria-label="Menü"></button>
       </div>
     </div>
   </header>
 
-  <!--
-    .layout: geniş ekranda iki sütun (solda içerik, sağda profil kartı),
-    telefonda tek sütun (önce profil, sonra içerik).
-    HTML'de profil önce yazıldığı için telefonda doğal olarak en üstte çıkar.
-  -->
-  <div class="layout">
-
-    <!-- Profil kartı: geniş ekranda sağda, kaydırırken yerinde kalır -->
-    <aside class="profile">
-      <p class="eyebrow" data-i18n="hero.hello"></p>
-      <h1>Utku</h1>
-      <p class="lead" data-i18n="hero.tagline"></p>
-      <p class="school" data-i18n="profile.school"></p>
-      <!--
-        FOTOĞRAF EKLEMEK İÇİN: dosyayı (ör. foto.jpg) klasöre koy ve
-        aşağıdaki satırın başındaki ve sonundaki yorum işaretlerini kaldır.
-        <img class="avatar" src="foto.jpg" alt="Utku">
-      -->
-      <div class="btn-row">
-        <a class="btn" href="https://github.com/Utku-Dayioglu" target="_blank" rel="noopener">GitHub</a>
-        <a class="btn btn-outline" href="https://www.linkedin.com/in/utkudayioglu/" target="_blank" rel="noopener">LinkedIn</a>
-      </div>
-    </aside>
-
-  <main id="top">
-
-    <!-- 2. Hakkımda -->
-    <section id="about" class="section">
-      <div class="container">
-        <h2 data-i18n="about.title"></h2>
-        <p data-i18n="about.text"></p>
-
-        <!-- Sayaçlar: proje sayıları script.js tarafından sayfadan sayılır (yeni proje eklenince kendiliğinden güncellenir) -->
-        <ul class="stats">
-          <li><strong id="stat-done">0</strong><span data-i18n="stats.done"></span></li>
-          <li><strong id="stat-ongoing">0</strong><span data-i18n="stats.ongoing"></span></li>
-        </ul>
-
-        <!-- Mezuniyet çubuğu: yüzde ve kalan gün script.js tarafından her açılışta hesaplanır -->
-        <div class="card edu">
-          <h3 data-i18n="education.title"></h3>
-          <p class="edu-degree" data-i18n="education.degree"></p>
-          <div class="progress" id="edu-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-            <div class="progress-fill" id="edu-fill"></div>
-          </div>
-          <p class="edu-stats"><strong id="edu-percent"></strong> <span id="edu-remaining"></span></p>
-          <p class="note" id="edu-dates"></p>
-        </div>
-      </div>
+  <!-- Bölümlerin içi js/content.js'teki bilgilerle js/main.js tarafından doldurulur -->
+  <main id="main" tabindex="-1">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="container" data-slot="hero"></div>
     </section>
 
-    <!-- 3. Yetenekler -->
-    <section id="skills" class="section">
-      <div class="container">
-        <h2 data-i18n="skills.title"></h2>
-        <ul class="tags">
-          <li>Python</li>
-          <li>Flutter</li>
-          <li data-i18n="skills.llm"></li>
-          <li data-i18n="skills.cv"></li>
-        </ul>
-
-        <h3 class="subhead" data-i18n="skills.languages"></h3>
-        <ul class="tags">
-          <li data-i18n="skills.turkish"></li>
-          <li data-i18n="skills.english"></li>
-        </ul>
-      </div>
+    <section class="section" id="about" aria-labelledby="about-title">
+      <div class="container" data-slot="about"></div>
     </section>
 
-    <!-- 4. Deneyim -->
-    <section id="experience" class="section">
-      <div class="container">
-        <h2 data-i18n="experience.title"></h2>
-        <h3 data-i18n="experience.role"></h3>
-        <p data-i18n="experience.text"></p>
-      </div>
+    <section class="section section-alt" id="skills" aria-labelledby="skills-title">
+      <div class="container" data-slot="skills"></div>
     </section>
 
-    <!-- 5. Projeler -->
-    <section id="projects" class="section">
-      <div class="container">
-        <h2 data-i18n="projects.title"></h2>
-
-        <div class="project-grid">
-          <!--
-            YENİ PROJE EKLEMEK İÇİN: aşağıdaki <article> bloğunu kopyala,
-            yapıştır, data-i18n anahtarlarını (ör. project4.title) değiştir
-            ve script.js içindeki sözlüğe (tr ve en) bu anahtarları ekle.
-          -->
-          <article class="card">
-            <h3 data-i18n="project1.title"></h3>
-            <p data-i18n="project1.desc"></p>
-            <ul class="tags tags-small">
-              <li>Flutter</li>
-            </ul>
-            <!-- Proje adresini değiştirmek istersen href'i güncelle -->
-            <a class="btn" href="https://github.com/Utku-Dayioglu/beslenme-sayaci" target="_blank" rel="noopener"
-               data-i18n="projects.view"></a>
-          </article>
-        </div>
-
-        <!-- Devam eden projeler: bitince kartı yukarıdaki listeye taşıyabilirsin -->
-        <h3 class="subhead" data-i18n="projects.ongoing"></h3>
-        <div class="project-grid">
-          <article class="card card-wide">
-            <span class="badge" data-i18n="project.badge"></span>
-            <h4 data-i18n="project2.title"></h4>
-            <p data-i18n="project2.desc"></p>
-            <ul class="tags tags-small">
-              <li>Python</li>
-              <li>LLM</li>
-              <li data-i18n="project2.tag.validator"></li>
-              <li>Jev karar modeli</li>
-              <li data-i18n="project2.tag.streamlit"></li>
-              <li>pytest</li>
-              <li>Git / GitHub</li>
-            </ul>
-            <!-- Kod şimdilik özel depoda olduğu için buton yok. Depo açılınca
-                 buraya "projects.view" butonlu bir <a class="btn" href="..."> ekle. -->
-            <p class="note" data-i18n="project2.note"></p>
-          </article>
-
-          <article class="card card-wide">
-            <span class="badge" data-i18n="project.badge"></span>
-            <h4 data-i18n="project3.title"></h4>
-            <p data-i18n="project3.desc"></p>
-            <ul class="tags tags-small">
-              <li>Python</li>
-              <li>CustomTkinter</li>
-              <li>REST API</li>
-              <li>JSON</li>
-            </ul>
-            <p class="note" data-i18n="project3.note"></p>
-          </article>
-        </div>
-      </div>
+    <section class="section" id="experience" aria-labelledby="experience-title">
+      <div class="container" data-slot="experience"></div>
     </section>
 
-    <!-- 6. İletişim -->
-    <section id="contact" class="section">
-      <div class="container">
-        <h2 data-i18n="contact.title"></h2>
-        <p data-i18n="contact.text"></p>
-        <div class="btn-row">
-          <a class="btn" href="https://github.com/Utku-Dayioglu" target="_blank" rel="noopener">GitHub</a>
-          <a class="btn" href="https://www.linkedin.com/in/utkudayioglu/" target="_blank" rel="noopener">LinkedIn</a>
-        </div>
-      </div>
+    <section class="section section-alt" id="education" aria-labelledby="education-title">
+      <div class="container" data-slot="education"></div>
     </section>
 
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <div class="container" data-slot="projects"></div>
+    </section>
+
+    <section class="section section-alt" id="achievements" aria-labelledby="achievements-title">
+      <div class="container" data-slot="achievements"></div>
+    </section>
+
+    <section class="section" id="blog" aria-labelledby="blog-title">
+      <div class="container" data-slot="blog"></div>
+    </section>
+
+    <section class="section section-alt" id="contact" aria-labelledby="contact-title">
+      <div class="container" data-slot="contact"></div>
+    </section>
+
+    <noscript>
+      <p class="container noscript">Bu site içeriğini göstermek için JavaScript kullanır. / This site needs JavaScript to show its content.</p>
+    </noscript>
   </main>
 
-  </div>
-
   <footer class="site-footer">
-    <div class="container">
-      <p>&copy; <span id="year"></span> Utku</p>
-    </div>
+    <div class="container" data-slot="footer"></div>
   </footer>
 
+  <!-- PROJE DETAY PENCERESİ (modal) -->
+  <dialog class="modal" id="project-modal" aria-labelledby="modal-title">
+    <div class="modal-inner" data-slot="modal"></div>
+  </dialog>
 </body>
 </html>
