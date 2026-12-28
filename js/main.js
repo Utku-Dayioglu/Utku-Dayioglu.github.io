@@ -61,16 +61,14 @@
     return '<a href="' + esc(url) + '" class="' + cls + '"' + ext + (extra || "") + ">" + inner + "</a>";
   }
 
-  // Görsel: yol doluysa <img>, boşsa krem/gri kutu
+  // Görsel: yol doluysa <img>, boşsa hiçbir şey
   var showImages = C.settings.showImages !== false;
-  function media(src, alt, label) {
+  function media(src, alt) {
     if (!showImages) return "";                       // ayarlardan görseller kapalı
     if (filled(src)) {
       return '<div class="media"><img src="' + esc(src) + '" alt="' + esc(t(alt)) + '" loading="lazy" decoding="async"></div>';
     }
-    var text = t(label || alt) || "[BURAYA: görsel]";
-    return '<div class="media"><div class="media-ph" role="img" aria-label="' + esc(text) + '">' +
-      icon("image") + "<span>" + esc(text) + "</span></div></div>";
+    return "";                                        // görsel eklenmemişse hiçbir şey gösterme
   }
 
   // Satır içi SVG ikonlar (Feather tarzı çizgi ikonlar)
@@ -125,8 +123,9 @@
   var P = C.profile;
 
   function renderHero() {
+    var hasPhoto = showImages && filled(P.photo);
     var cv = filled(P.cv) ? link(P.cv, icon("file") + "<span>" + esc(ui("downloadCv")) + "</span>", "btn") : "";
-    return '<div class="hero-grid' + (showImages ? "" : " single") + '">' +
+    return '<div class="hero-grid' + (hasPhoto ? "" : " single") + '">' +
       '<div class="hero-text">' +
         (t(P.status) ? '<p class="status reveal"><span class="status-dot" aria-hidden="true"></span>' + h(P.status) + "</p>" : "") +
         '<p class="hero-greeting reveal">' + h(P.greeting) + "</p>" +
@@ -142,7 +141,7 @@
           link(P.linkedin, icon("linkedin") + "<span>LinkedIn</span>", "btn btn-sm") +
         "</div>" +
       "</div>" +
-      (showImages ? '<div class="hero-photo reveal"' + delay(2) + ">" + media(P.photo, P.photoAlt, "[BURAYA: profil fotoğrafı, dikey 4:5]") + "</div>" : "") +
+      (hasPhoto ? '<div class="hero-photo reveal"' + delay(2) + ">" + media(P.photo, P.photoAlt) + "</div>" : "") +
     "</div>";
   }
 
@@ -251,7 +250,7 @@
     var cards = C.projects.items.map(function (p, i) {
       var hide = currentFilter !== "all" && p.category !== currentFilter;
       return '<article class="card card-hover project-card reveal"' + delay(i % 3) + ' data-category="' + esc(p.category) + '"' + (hide ? " hidden" : "") + ">" +
-        media(p.image, p.title, "[BURAYA: proje görseli, 16:9]") +
+        media(p.image, p.title) +
         '<div class="project-body">' +
           '<div class="project-top"><p class="project-cat">' + h(categoryLabel(p.category)) + "</p>" + statusBadge(p) + "</div>" +
           '<h3><button type="button" class="stretch" data-project="' + i + '">' + h(p.title) + "</button></h3>" +
@@ -285,7 +284,7 @@
     return sectionHead("blog") + '<div class="blog-grid">' +
       C.blog.map(function (b, i) {
         return '<article class="card card-hover post reveal"' + delay(i) + ">" +
-          media(b.image, b.title, "[BURAYA: yazı kapak görseli]") +
+          media(b.image, b.title) +
           '<div class="post-body">' +
             '<p class="meta">' + h(b.date) + "</p>" +
             "<h3>" + link(b.link, h(b.title)) + "</h3>" +
@@ -574,13 +573,15 @@
     var p = C.projects.items[i], dialog = document.getElementById("project-modal");
     var slot = dialog.querySelector('[data-slot="modal"]');
     var features = (p.features || []).filter(function (f) { return filled(t(f)); });
+    var gallery = showImages ? (p.gallery || []).filter(function (g) { return filled(g.src); }) : [];
     var block = function (title, body) { return '<section class="modal-block"><h3>' + esc(title) + "</h3>" + body + "</section>"; };
 
     slot.innerHTML =
       '<header class="modal-head"><div><div class="project-top"><p class="project-cat">' + h(categoryLabel(p.category)) + "</p>" + statusBadge(p) + '</div><h2 id="modal-title">' + h(p.title) + "</h2></div>" +
         '<button type="button" class="icon-btn" data-close aria-label="' + esc(ui("close")) + '">' + icon("close") + "</button></header>" +
       '<div class="modal-body">' +
-        (showImages ? '<div class="gallery" id="modal-gallery"></div>' : "") +
+        (gallery.length ? '<div class="gallery' + (p.galleryStyle === "phone" ? " gallery-phone" : "") + '" id="modal-gallery"></div>' : "") +
+        '<p class="modal-summary">' + h(p.summary) + "</p>" +
         // Henüz doldurulmamış ([BURAYA ...]) alanlar pencerede gösterilmez
         '<div class="modal-cols">' +
           (filled(t(p.problem)) ? block(ui("problem"), "<p>" + h(p.problem) + "</p>") : "") +
@@ -588,7 +589,6 @@
           (features.length ? block(ui("features"), '<ul class="bullets">' + features.map(function (f) { return "<li>" + h(f) + "</li>"; }).join("") + "</ul>") : "") +
           (filled(t(p.learnings)) ? block(ui("learnings"), "<p>" + h(p.learnings) + "</p>") : "") +
         "</div>" +
-        (!filled(t(p.problem)) && !filled(t(p.solution)) && !features.length && !filled(t(p.learnings)) ? '<p class="project-summary">' + h(p.summary) + "</p>" : "") +
         block(ui("techUsed"), tags(p.tech)) +
         (t(p.note) ? '<p class="project-note">' + icon("lock") + "<span>" + h(p.note) + "</span></p>" : "") +
         '<div class="modal-links">' +
@@ -597,13 +597,12 @@
         "</div>" +
       "</div>";
 
-    var gallery = (p.gallery && p.gallery.length) ? p.gallery : [{ src: "", alt: "[BURAYA: proje görseli, 16:9]" }];
-    if (showImages) activeCarousel = window.Carousel.create(slot.querySelector("#modal-gallery"), gallery, {
+    if (gallery.length) activeCarousel = window.Carousel.create(slot.querySelector("#modal-gallery"), gallery, {
       autoplay: C.settings.galleryAutoplay,
       interval: C.settings.galleryInterval,
       labels: { gallery: ui("gallery"), prev: ui("prev"), next: ui("next"), goTo: ui("goTo") },
       icons: { left: icon("left"), right: icon("right") },
-      renderMedia: function (img) { return media(img.src, img.alt, img.alt); }
+      renderMedia: function (img) { return media(img.src, img.alt); }
     });
 
     dialog.showModal();

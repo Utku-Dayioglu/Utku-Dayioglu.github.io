@@ -9,7 +9,7 @@
      Tek bir düz metin ("Python" gibi) yazarsan iki dilde de aynı görünür.
    • "[BURAYA: ...]" ile başlayan her şey yer tutucudur. Kendi bilginle değiştir.
      Yer tutucu linkler tıklanmaz (kırık link oluşmaz), doldurunca çalışır.
-   • Görsel alanı boş ("") bırakılırsa krem/gri bir görsel kutusu gösterilir.
+   • Görsel alanı boş ("") bırakılırsa o görsel sitede hiç görünmez.
      Görselleri assets/images/ klasörüne koy, yolunu "assets/images/dosya.jpg" diye yaz.
    • Bir bölümü gizlemek için aşağıdaki "sections" içinde true → false yap.
    • Tırnak (") ve virgüllere (,) dikkat: biri eksik kalırsa site boş görünür.
@@ -19,7 +19,7 @@ window.CONTENT = {
 
   /* ---------- 1) GENEL AYARLAR ---------- */
   settings: {
-    showImages: false,          // Tüm fotoğraf/görsel alanları (profil, proje kartları, galeri). Görselleri ekleyince true yap.
+    showImages: true,           // false = tüm fotoğraf/görselleri gizle. Yolu boş ("") olan görseller zaten görünmez.
     showSkillLevels: true,      // Yeteneklerin yanındaki seviye noktaları (true = göster, false = gizle)
     galleryAutoplay: false,     // Proje galerisi kendiliğinden kaysın mı?
     galleryInterval: 5000,      // Otomatik kaymada her görselin bekleme süresi (milisaniye)
@@ -196,8 +196,9 @@ window.CONTENT = {
      note:   kartın altında küçük not (örn. reponun henüz paylaşılmadığı). "" = gösterme.
      github / demo: "" bırakılırsa buton görünmez.
      gallery: detay penceresindeki görseller.
-       src   → görsel yolu ("" ise gri/krem kutu gösterilir)
+       src   → görsel yolu ("" ise görsel görünmez)
        color → isteğe bağlı arka plan rengi (örn. "#2F6F73"). Boşsa görselden otomatik hesaplanır.
+     galleryStyle: "phone" → dikey telefon ekran görüntüleri için. Yazmazsan görseller 16:9 gösterilir.
      Yeni proje eklemek için bir { ... } bloğunu kopyalayıp virgülle ekle. */
   projects: {
     categories: [
@@ -210,27 +211,36 @@ window.CONTENT = {
         title: { tr: "Beslenme Sayacı", en: "Beslenme Sayacı (Nutrition Tracker)" },
         category: "mobil",
         status: "done",
-        image: "",                                   // Kart görseli, 16:9
+        image: "assets/images/beslenme-sayaci/kapak.webp",   // Kart görseli, 16:9
         summary: {
-          tr: "Flutter ile geliştirilmiş bir beslenme takibi mobil uygulaması. Staj projem olarak geliştirdim.",
-          en: "A nutrition-tracking mobile app built with Flutter. I developed it as my internship project."
+          tr: "Günlük kalori ve makro besin takibi yapan Android uygulaması. Staj projem olarak geliştirdim. Üyelik ve internet gerektirmiyor, kayıtlar yalnızca telefonda duruyor.",
+          en: "An Android app for tracking daily calories and macros. I developed it as my internship project. No account or internet needed; records stay only on the phone."
         },
-        tech: ["Flutter"],
+        tech: ["Flutter", "Dart", "SQLite", "Drift ORM"],
         github: "https://github.com/Utku-Dayioglu/beslenme-sayaci",
         demo: "",
         note: "",
         problem: { tr: "[BURAYA: çözülen problem]", en: "[BURAYA (EN): çözülen problem]" },
         solution: { tr: "[BURAYA: nasıl çözdün]", en: "[BURAYA (EN): nasıl çözdün]" },
         features: [
-          { tr: "[BURAYA: öne çıkan özellik 1]", en: "[BURAYA (EN): özellik 1]" },
-          { tr: "[BURAYA: öne çıkan özellik 2]", en: "[BURAYA (EN): özellik 2]" },
-          { tr: "[BURAYA: öne çıkan özellik 3]", en: "[BURAYA (EN): özellik 3]" }
+          { tr: "Günlük kalori, protein, karbonhidrat ve yağ takibi; takvimden gün seçme", en: "Daily calorie, protein, carb and fat tracking, with a calendar to pick any day" },
+          { tr: "11 kategoride 698 besin; arama, marka ve porsiyon seçimi", en: "698 foods in 11 categories, with search, brand and portion selection" },
+          { tr: "85 hazır menü ve kişisel menü oluşturma", en: "85 ready-made menus, plus custom menus" },
+          { tr: "Yağ oranına ve aktiviteye göre kalori hedefi hesaplama", en: "Calorie target calculator based on body fat and activity" },
+          { tr: "Yağ oranı, beden kitle indeksi, ideal kilo aralığı ve ölçüm geçmişi", en: "Body fat, BMI, ideal weight range and measurement history" },
+          { tr: "3 tasarım ve 8 renk; açık ve koyu mod", en: "3 layouts and 8 colors, in light and dark mode" }
         ],
         learnings: { tr: "[BURAYA: bu projeden öğrendiklerin]", en: "[BURAYA (EN): öğrendiklerin]" },
-        // Örnek: { src: "assets/images/beslenme-1.jpg", alt: { tr: "...", en: "..." } }
+        galleryStyle: "phone",                       // dikey telefon ekran görüntüleri
         gallery: [
-          { src: "", alt: { tr: "[BURAYA: proje görseli 1, 16:9]", en: "[BURAYA (EN): proje görseli 1]" } },
-          { src: "", alt: { tr: "[BURAYA: proje görseli 2, 16:9]", en: "[BURAYA (EN): proje görseli 2]" } }
+          { src: "assets/images/beslenme-sayaci/ekran-1.webp", alt: { tr: "Günlük ekranı: kalan kalori ve makrolar", en: "Daily log: remaining calories and macros" } },
+          { src: "assets/images/beslenme-sayaci/ekran-2.webp", alt: { tr: "Besin ekleme: kategoriler", en: "Adding food: categories" } },
+          { src: "assets/images/beslenme-sayaci/ekran-3.webp", alt: { tr: "Besin ekleme: peynir çeşitleri", en: "Adding food: cheese varieties" } },
+          { src: "assets/images/beslenme-sayaci/ekran-4.webp", alt: { tr: "Hazır menüler", en: "Ready-made menus" } },
+          { src: "assets/images/beslenme-sayaci/ekran-5.webp", alt: { tr: "Menü detayı: porsiyon ve malzemeler", en: "Menu details: servings and ingredients" } },
+          { src: "assets/images/beslenme-sayaci/ekran-6.webp", alt: { tr: "Vücut ölçümleri ve geçmişi", en: "Body measurements and history" } },
+          { src: "assets/images/beslenme-sayaci/ekran-7.webp", alt: { tr: "Görünüm seçimi: tasarım ve renk", en: "Appearance: layout and color" } },
+          { src: "assets/images/beslenme-sayaci/ekran-8.webp", alt: { tr: "Günlük ekranı, Pano tasarımı", en: "Daily log, Board layout" } }
         ]
       },
       {

@@ -44,14 +44,15 @@ assets/icons/     favicon.svg
 
 - Görselleri `assets/images/` klasörüne koy ve content.js'te yolunu yaz:
   `photo: "assets/images/profil.jpg"`
-- Yol boş (`""`) bırakılırsa yerine krem/gri bir görsel kutusu gösterilir.
+- Yol boş (`""`) bırakılırsa o görsel sitede hiç görünmez.
 - Önerilen oranlar: profil fotoğrafı **4:5** (dikey), proje görselleri **16:9**.
 - Görselleri yüklemeden önce küçült (genişlik ~1600 px, JPG/WebP). Site zaten `loading="lazy"` kullanıyor.
 - **Galeri arka plan rengi** görselden otomatik hesaplanır. Beğenmezsen o görsele elle renk ver:
   ```js
   { src: "assets/images/proje1-1.jpg", alt: { tr: "...", en: "..." }, color: "#2F6F73" }
   ```
-- Görsel alanları şu an kapalı. Görselleri ekleyince `content.js` → `settings.showImages: true` yap.
+- Dikey telefon ekran görüntüleri için projeye `galleryStyle: "phone"` ekle; kırpılmadan gösterilir.
+- Tüm görselleri birden gizlemek için `content.js` → `settings.showImages: false` yap.
 
 ## SEO ve paylaşım önizlemesi
 

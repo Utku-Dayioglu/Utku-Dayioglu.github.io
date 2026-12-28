@@ -869,12 +869,17 @@ a.value:hover { color: var(--accent); }
   border-bottom: 1px solid var(--line);
 }
 .modal-head h2 { font-size: clamp(1.35rem, 3vw, 1.75rem); }
-.modal-body { padding: 1.5rem; display: grid; gap: 2rem; }
+.modal-body { padding: 1.5rem; display: grid; gap: 2rem; grid-template-columns: minmax(0, 1fr); }
 @media (min-width: 48em) { .modal-body { padding: 2rem; } }
 .modal-cols { display: grid; gap: 1.75rem; }
 @media (min-width: 48em) { .modal-cols { grid-template-columns: 1fr 1fr; } }
 .modal-block h3 { font-family: var(--font-body); font-size: .78rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-bottom: .6rem; }
 .modal-block p { color: var(--text); }
+.modal-summary { font-size: 1.05rem; }
+/* Tek blok varsa tüm genişliği kullansın */
+.modal-cols .modal-block:only-child { grid-column: 1 / -1; }
+@media (min-width: 48em) { .modal-cols .modal-block:only-child .bullets { grid-template-columns: 1fr 1fr; column-gap: 2rem; } }
+.modal-cols:empty { display: none; }
 .modal-links { display: flex; flex-wrap: wrap; gap: .6rem; }
 
 /* Galeri */
@@ -907,6 +912,19 @@ a.value:hover { color: var(--accent); }
 .gallery-slide { flex: 0 0 100%; margin: 0; }
 .gallery-slide .media { border-radius: 0; }
 .gallery-slide img { pointer-events: none; -webkit-user-drag: none; }
+
+/* Telefon ekran görüntüleri (galleryStyle: "phone"): kırpılmaz, ortada durur, renk ışıması arkadan görünür */
+.gallery-phone .gallery-viewport { background: none; box-shadow: none; }
+.gallery-phone .gallery-slide { display: flex; justify-content: center; padding: .25rem 0 1.25rem; }
+.gallery-phone .media {
+  aspect-ratio: 720 / 1534;
+  height: clamp(22rem, 62vh, 36rem);
+  border-radius: 1.6rem;
+  border: 5px solid #1A1A1A;
+  background: #1A1A1A;
+  box-shadow: var(--shadow-md);
+}
+.gallery-phone .media img { border-radius: 1.25rem; }
 
 .gallery-btn {
   position: absolute;
@@ -952,6 +970,15 @@ a.value:hover { color: var(--accent); }
 }
 .gallery-dots button[aria-current="true"]::before { width: 22px; background: var(--accent); }
 .gallery-count { font-size: .85rem; font-variant-numeric: tabular-nums; color: var(--muted); min-width: 3.5rem; text-align: right; }
+/* Küçük ekran: oklar telefonun yanında kalsın, noktalar tek satıra sığsın */
+@media (max-width: 47.99em) {
+  .gallery-phone .media { height: clamp(18rem, 50vh, 26rem); }
+  .gallery-phone .gallery-btn.prev { left: -.5rem; }
+  .gallery-phone .gallery-btn.next { right: -.5rem; }
+  .gallery-phone .gallery-footer { gap: .25rem; }
+  .gallery-phone .gallery-dots { flex-wrap: nowrap; gap: 0; }
+  .gallery-phone .gallery-count { min-width: 2.75rem; }
+}
 
 /* ---------- 7. ANİMASYONLAR ---------- */
 /* Kaydırınca hafifçe beliren öğeler (sadece JavaScript açıksa) */
