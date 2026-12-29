@@ -40,7 +40,7 @@ window.CONTENT = {
 
   /* ---------- 3) SEKME BAŞLIĞI ----------
      (Not: Google ve paylaşım önizlemeleri için index.html <head> içindeki
-      meta etiketlerini de doldur — README'de anlatıldı.) */
+      meta etiketlerini de doldur.) */
   meta: {
     title: { tr: "Utku Dayıoğlu — Portfolyo", en: "Utku Dayıoğlu — Portfolio" }
   },
@@ -319,7 +319,7 @@ window.CONTENT = {
   ],
 
   /* ---------- 12) İLETİŞİM ----------
-     formspreeId: formspree.io'da form oluşturunca verilen kod (örn. "xyzabcd"). README'ye bak.
+     formspreeId: formspree.io'da form oluşturunca verilen kod (örn. "xyzabcd").
      Doldurulmadıkça iletişim formu sitede görünmez. */
   contact: {
     intro: {
