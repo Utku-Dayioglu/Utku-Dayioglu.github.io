@@ -7,8 +7,7 @@
    KURALLAR (kısa):
    • Metinler iki dilli yazılır:  { tr: "Türkçe", en: "English" }
      Tek bir düz metin ("Python" gibi) yazarsan iki dilde de aynı görünür.
-   • "[BURAYA: ...]" ile başlayan her şey yer tutucudur. Kendi bilginle değiştir.
-     Yer tutucu linkler tıklanmaz (kırık link oluşmaz), doldurunca çalışır.
+   • Boş bırakılan alanlar ("" ya da []) sitede görünmez. Doldurunca kendiliğinden çıkar.
    • Görsel alanı boş ("") bırakılırsa o görsel sitede hiç görünmez.
      Görselleri assets/images/ klasörüne koy, yolunu "assets/images/dosya.jpg" diye yaz.
    • Bir bölümü gizlemek için aşağıdaki "sections" içinde true → false yap.
@@ -91,64 +90,10 @@ window.CONTENT = {
   },
 
   /* ---------- 6) YETENEKLER ----------
-     Kategori adlarını da değiştirebilirsin. level: 1-5 arası (seviye noktaları için). */
-  skills: [
-    {
-      category: { tr: "[BURAYA: kategori adı, örn. Diller]", en: "[BURAYA (EN): kategori adı]" },
-      icon: "code",
-      items: [
-        { name: "[BURAYA: yetenek]", level: 4 },
-        { name: "[BURAYA: yetenek]", level: 3 },
-        { name: "[BURAYA: yetenek]", level: 3 },
-        { name: "[BURAYA: yetenek]", level: 2 }
-      ]
-    },
-    {
-      category: { tr: "[BURAYA: kategori adı, örn. Framework]", en: "[BURAYA (EN): kategori adı]" },
-      icon: "layers",
-      items: [
-        { name: "[BURAYA: yetenek]", level: 4 },
-        { name: "[BURAYA: yetenek]", level: 3 },
-        { name: "[BURAYA: yetenek]", level: 2 }
-      ]
-    },
-    {
-      category: { tr: "[BURAYA: kategori adı, örn. Araçlar]", en: "[BURAYA (EN): kategori adı]" },
-      icon: "tool",
-      items: [
-        { name: "[BURAYA: yetenek]", level: 4 },
-        { name: "[BURAYA: yetenek]", level: 3 },
-        { name: "[BURAYA: yetenek]", level: 3 },
-        { name: "[BURAYA: yetenek]", level: 2 }
-      ]
-    },
-    {
-      category: { tr: "[BURAYA: kategori adı, örn. Alanlar]", en: "[BURAYA (EN): kategori adı]" },
-      icon: "cpu",
-      items: [
-        { name: "[BURAYA: yetenek]", level: 3 },
-        { name: "[BURAYA: yetenek]", level: 3 },
-        { name: "[BURAYA: yetenek]", level: 2 }
-      ]
-    },
-    {
-      category: { tr: "[BURAYA: kategori adı, örn. Konuşulan diller]", en: "[BURAYA (EN): kategori adı]" },
-      icon: "globe",
-      items: [
-        { name: { tr: "[BURAYA: dil]", en: "[BURAYA (EN): dil]" }, level: 5 },
-        { name: { tr: "[BURAYA: dil]", en: "[BURAYA (EN): dil]" }, level: 3 }
-      ]
-    },
-    {
-      category: { tr: "[BURAYA: kategori adı, örn. Kişisel beceriler]", en: "[BURAYA (EN): kategori adı]" },
-      icon: "users",
-      items: [
-        { name: { tr: "[BURAYA: beceri]", en: "[BURAYA (EN): beceri]" } },
-        { name: { tr: "[BURAYA: beceri]", en: "[BURAYA (EN): beceri]" } },
-        { name: { tr: "[BURAYA: beceri]", en: "[BURAYA (EN): beceri]" } }
-      ]
-    }
-  ],
+     Kategori adlarını da değiştirebilirsin. level: 1-5 arası (seviye noktaları için).
+     Örnek: { category: { tr: "Diller", en: "Languages" }, icon: "code", items: [{ name: "Python", level: 3 }] }
+     Doldurunca yukarıdaki sections.skills satırını true yap. */
+  skills: [],
 
   /* ---------- 7) DENEYİM (zaman çizelgesi, yeniden eskiye) ---------- */
   // location boş ("") bırakılırsa görünmez.
@@ -220,8 +165,8 @@ window.CONTENT = {
         github: "https://github.com/Utku-Dayioglu/beslenme-sayaci",
         demo: "",
         note: "",
-        problem: { tr: "[BURAYA: çözülen problem]", en: "[BURAYA (EN): çözülen problem]" },
-        solution: { tr: "[BURAYA: nasıl çözdün]", en: "[BURAYA (EN): nasıl çözdün]" },
+        problem: "",
+        solution: "",
         features: [
           { tr: "Günlük kalori, protein, karbonhidrat ve yağ takibi; takvimden gün seçme", en: "Daily calorie, protein, carb and fat tracking, with a calendar to pick any day" },
           { tr: "11 kategoride 698 besin; arama, marka ve porsiyon seçimi", en: "698 foods in 11 categories, with search, brand and portion selection" },
@@ -230,7 +175,7 @@ window.CONTENT = {
           { tr: "Yağ oranı, beden kitle indeksi, ideal kilo aralığı ve ölçüm geçmişi", en: "Body fat, BMI, ideal weight range and measurement history" },
           { tr: "3 tasarım ve 8 renk; açık ve koyu mod", en: "3 layouts and 8 colors, in light and dark mode" }
         ],
-        learnings: { tr: "[BURAYA: bu projeden öğrendiklerin]", en: "[BURAYA (EN): öğrendiklerin]" },
+        learnings: "",
         galleryStyle: "phone",                       // dikey telefon ekran görüntüleri
         gallery: [
           { src: "assets/images/beslenme-sayaci/ekran-1.webp", alt: { tr: "Günlük ekranı: kalan kalori ve makrolar", en: "Daily log: remaining calories and macros" } },
@@ -256,20 +201,14 @@ window.CONTENT = {
         github: "",
         demo: "",
         note: { tr: "GitHub reposu henüz paylaşılmadı.", en: "The GitHub repository hasn't been published yet." },
-        problem: { tr: "[BURAYA: çözülen problem]", en: "[BURAYA (EN): çözülen problem]" },
+        problem: "",
         solution: {
           tr: "Üretilen program, kas dinlenmesi ve haftalık set sınırı kurallarına uygunluk açısından kural tabanlı bir doğrulayıcıyla kontrol ediliyor.",
           en: "The generated program is checked by a rule-based validator for muscle recovery and weekly set-limit rules."
         },
-        features: [
-          { tr: "[BURAYA: öne çıkan özellik 1]", en: "[BURAYA (EN): özellik 1]" },
-          { tr: "[BURAYA: öne çıkan özellik 2]", en: "[BURAYA (EN): özellik 2]" }
-        ],
-        learnings: { tr: "[BURAYA: bu projeden öğrendiklerin]", en: "[BURAYA (EN): öğrendiklerin]" },
-        gallery: [
-          { src: "", alt: { tr: "[BURAYA: proje görseli 1, 16:9]", en: "[BURAYA (EN): proje görseli 1]" } },
-          { src: "", alt: { tr: "[BURAYA: proje görseli 2, 16:9]", en: "[BURAYA (EN): proje görseli 2]" } }
-        ]
+        features: [],
+        learnings: "",
+        gallery: []
       },
       {
         title: { tr: "Clash Royale Meta Analizörü ve Deste Asistanı", en: "Clash Royale Meta Analyzer & Deck Assistant" },
@@ -280,43 +219,39 @@ window.CONTENT = {
           tr: "Supercell API üzerinden dünya sıralamasındaki en iyi oyuncuların güncel meta destelerini çeken, oyuncunun kart envanteriyle eşleştirip yükseltme maliyetlerini hesaplayan bir web sitesi.",
           en: "A website that pulls the current meta decks of the world's top-ranked players through the Supercell API and matches them with the player's card inventory to calculate upgrade costs."
         },
-        tech: ["Python", "REST API", "JSON"],
-        github: "",
+        tech: ["Python", "FastAPI", "SQLite", "Jinja2", "JavaScript"],
+        github: "https://github.com/Utku-Dayioglu/Clash-Royale-Deste-Asistani",
         demo: "",
-        note: { tr: "GitHub reposu henüz paylaşılmadı.", en: "The GitHub repository hasn't been published yet." },
-        problem: { tr: "[BURAYA: çözülen problem]", en: "[BURAYA (EN): çözülen problem]" },
+        note: "",
+        problem: {
+          tr: "İnternetteki güçlü desteler çoğu zaman oyuncunun kart seviyelerine ya da açtığı evrim ve kahramanlara uymuyor.",
+          en: "Strong decks found online often don't fit a player's card levels or the evolutions and heroes they have unlocked."
+        },
         solution: {
-          tr: "Meta desteleri çekilip varyasyonlara göre filtreleniyor; oyuncunun kart envanteri ve joker havuzu eşleştirilerek maksimum seviye yükseltme maliyeti hesaplanıyor.",
-          en: "Meta decks are fetched and filtered by variation; the player's card inventory and wild card pool are matched to calculate the maximum upgrade cost."
+          tr: "Güncel desteler oyuncunun hesabıyla karşılaştırılıyor; şu an hangi desteleri oynayabileceği ve hangi kartı yükseltirse yeni bir deste açılacağı gösteriliyor.",
+          en: "Current decks are compared with the player's account to show which decks they can play now and which card upgrade would unlock a new one."
         },
         features: [
-          { tr: "[BURAYA: öne çıkan özellik 1]", en: "[BURAYA (EN): özellik 1]" },
-          { tr: "[BURAYA: öne çıkan özellik 2]", en: "[BURAYA (EN): özellik 2]" }
+          { tr: "Kart seviyeleri, eksik kart ve altın miktarı, evrim ve kahraman durumu", en: "Card levels, missing cards and gold, evolution and hero status" },
+          { tr: "Hesaba göre deste önerileri", en: "Deck recommendations based on the player's account" },
+          { tr: "Üst sıradaki oyuncuların maçlarından çıkarılan güncel desteler", en: "Current decks drawn from top-ranked players' matches" },
+          { tr: "Deste karşılaştırma ve eşleşmeler", en: "Deck comparison and matchups" },
+          { tr: "Profil, son maçlar ve klan sayfası", en: "Profile, recent matches and clan page" }
         ],
-        learnings: { tr: "[BURAYA: bu projeden öğrendiklerin]", en: "[BURAYA (EN): öğrendiklerin]" },
-        gallery: [
-          { src: "", alt: { tr: "[BURAYA: proje görseli 1, 16:9]", en: "[BURAYA (EN): proje görseli 1]" } },
-          { src: "", alt: { tr: "[BURAYA: proje görseli 2, 16:9]", en: "[BURAYA (EN): proje görseli 2]" } }
-        ]
+        learnings: "",
+        gallery: []
       }
     ]
   },
 
   /* ---------- 10) BAŞARILAR VE SERTİFİKALAR ----------
-     verify: doğrulama linki. Boş ("") bırakırsan buton görünmez. */
-  achievements: [
-    { title: { tr: "[BURAYA: sertifika / başarı adı]", en: "[BURAYA (EN): sertifika adı]" }, issuer: "[BURAYA: veren kurum]", date: "[BURAYA: tarih]", verify: "[BURAYA: doğrulama linki]", icon: "award" },
-    { title: { tr: "[BURAYA: sertifika / başarı adı]", en: "[BURAYA (EN): sertifika adı]" }, issuer: "[BURAYA: veren kurum]", date: "[BURAYA: tarih]", verify: "[BURAYA: doğrulama linki]", icon: "award" },
-    { title: { tr: "[BURAYA: sertifika / başarı adı]", en: "[BURAYA (EN): sertifika adı]" }, issuer: "[BURAYA: veren kurum]", date: "[BURAYA: tarih]", verify: "[BURAYA: doğrulama linki]", icon: "star" },
-    { title: { tr: "[BURAYA: sertifika / başarı adı]", en: "[BURAYA (EN): sertifika adı]" }, issuer: "[BURAYA: veren kurum]", date: "[BURAYA: tarih]", verify: "[BURAYA: doğrulama linki]", icon: "star" }
-  ],
+     verify: doğrulama linki. Boş ("") bırakırsan buton görünmez.
+     Örnek: { title: { tr: "...", en: "..." }, issuer: "...", date: "...", verify: "", icon: "award" } */
+  achievements: [],
 
-  /* ---------- 11) BLOG / NOTLAR (sections.blog = false ile gizlenir) ---------- */
-  blog: [
-    { title: { tr: "[BURAYA: yazı başlığı]", en: "[BURAYA (EN): yazı başlığı]" }, date: "[BURAYA: tarih]", excerpt: { tr: "[BURAYA: 1-2 cümlelik özet]", en: "[BURAYA (EN): özet]" }, tags: ["[BURAYA: etiket]", "[BURAYA: etiket]"], image: "", link: "[BURAYA: yazı linki]" },
-    { title: { tr: "[BURAYA: yazı başlığı]", en: "[BURAYA (EN): yazı başlığı]" }, date: "[BURAYA: tarih]", excerpt: { tr: "[BURAYA: 1-2 cümlelik özet]", en: "[BURAYA (EN): özet]" }, tags: ["[BURAYA: etiket]"], image: "", link: "[BURAYA: yazı linki]" },
-    { title: { tr: "[BURAYA: yazı başlığı]", en: "[BURAYA (EN): yazı başlığı]" }, date: "[BURAYA: tarih]", excerpt: { tr: "[BURAYA: 1-2 cümlelik özet]", en: "[BURAYA (EN): özet]" }, tags: ["[BURAYA: etiket]", "[BURAYA: etiket]"], image: "", link: "[BURAYA: yazı linki]" }
-  ],
+  /* ---------- 11) BLOG / NOTLAR (sections.blog = false ile gizlenir) ----------
+     Örnek: { title: { tr: "...", en: "..." }, date: "...", excerpt: { tr: "...", en: "..." }, tags: ["..."], image: "", link: "https://..." } */
+  blog: [],
 
   /* ---------- 12) İLETİŞİM ----------
      formspreeId: formspree.io'da form oluşturunca verilen kod (örn. "xyzabcd").
@@ -326,7 +261,7 @@ window.CONTENT = {
       tr: "İş fırsatları, projeler ya da sadece merhaba demek için bana yazabilirsin.",
       en: "Feel free to reach out about job opportunities, projects, or just to say hello."
     },
-    formspreeId: "[BURAYA: Formspree form ID]"
+    formspreeId: ""
   },
 
   /* ---------- 13) ARAYÜZ YAZILARI ----------
