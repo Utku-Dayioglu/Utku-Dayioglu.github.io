@@ -169,7 +169,7 @@ window.CONTENT = {
         solution: "",
         features: [
           { tr: "Günlük kalori, protein, karbonhidrat ve yağ takibi; takvimden gün seçme", en: "Daily calorie, protein, carb and fat tracking, with a calendar to pick any day" },
-          { tr: "11 kategoride 698 besin; arama, marka ve porsiyon seçimi", en: "698 foods in 11 categories, with search, brand and portion selection" },
+          { tr: "11 kategoride 677 besin; arama, marka ve porsiyon seçimi", en: "677 foods in 11 categories, with search, brand and portion selection" },
           { tr: "85 hazır menü ve kişisel menü oluşturma", en: "85 ready-made menus, plus custom menus" },
           { tr: "Yağ oranına ve aktiviteye göre kalori hedefi hesaplama", en: "Calorie target calculator based on body fat and activity" },
           { tr: "Yağ oranı, beden kitle indeksi, ideal kilo aralığı ve ölçüm geçmişi", en: "Body fat, BMI, ideal weight range and measurement history" },
