@@ -214,7 +214,7 @@ window.CONTENT = {
         title: { tr: "Clash Royale Meta Analizörü ve Deste Asistanı", en: "Clash Royale Meta Analyzer & Deck Assistant" },
         category: "web",
         status: "ongoing",
-        image: "",
+        image: "assets/images/clash-royale/kapak.webp",
         summary: {
           tr: "Supercell API üzerinden dünya sıralamasındaki en iyi oyuncuların güncel meta destelerini çeken, oyuncunun kart envanteriyle eşleştirip yükseltme maliyetlerini hesaplayan bir web sitesi.",
           en: "A website that pulls the current meta decks of the world's top-ranked players through the Supercell API and matches them with the player's card inventory to calculate upgrade costs."
@@ -239,7 +239,11 @@ window.CONTENT = {
           { tr: "Profil, son maçlar ve klan sayfası", en: "Profile, recent matches and clan page" }
         ],
         learnings: "",
-        gallery: []
+        gallery: [
+          { src: "assets/images/clash-royale/oyuncu-analizi.webp", alt: { tr: "Oyuncu analizi: kart seviyeleri ve eksikler", en: "Player analysis: card levels and what's missing" } },
+          { src: "assets/images/clash-royale/deste-onerileri.webp", alt: { tr: "Hesaba göre deste önerileri", en: "Deck recommendations for the player's account" } },
+          { src: "assets/images/clash-royale/meta-listesi.webp", alt: { tr: "Güncel meta destelerin listesi", en: "List of current meta decks" } }
+        ]
       }
     ]
   },
