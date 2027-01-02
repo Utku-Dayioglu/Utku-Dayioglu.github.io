@@ -227,7 +227,7 @@ window.CONTENT = {
         title: { tr: "Clash Royale Meta Analizörü ve Deste Asistanı", en: "Clash Royale Meta Analyzer & Deck Assistant" },
         category: "web",
         status: "ongoing",
-        image: { light: "assets/images/clash-royale/kapak-acik.webp", dark: "assets/images/clash-royale/kapak-koyu.webp" },
+        image: { light: "assets/images/clash-royale/kapak-acik.webp?v=2", dark: "assets/images/clash-royale/kapak-koyu.webp?v=2" },
         summary: {
           tr: "Supercell API üzerinden dünya sıralamasındaki en iyi oyuncuların güncel meta destelerini çeken, oyuncunun kart envanteriyle eşleştirip yükseltme maliyetlerini hesaplayan bir web sitesi.",
           en: "A website that pulls the current meta decks of the world's top-ranked players through the Supercell API and matches them with the player's card inventory to calculate upgrade costs."
@@ -253,9 +253,9 @@ window.CONTENT = {
         ],
         learnings: "",
         gallery: [
-          { src: { light: "assets/images/clash-royale/oyuncu-analizi-acik.webp", dark: "assets/images/clash-royale/oyuncu-analizi-koyu.webp" }, alt: { tr: "Oyuncu analizi: kart seviyeleri ve eksikler", en: "Player analysis: card levels and what's missing" } },
-          { src: { light: "assets/images/clash-royale/deste-onerileri-acik.webp", dark: "assets/images/clash-royale/deste-onerileri-koyu.webp" }, alt: { tr: "Hesaba göre deste önerileri", en: "Deck recommendations for the player's account" } },
-          { src: { light: "assets/images/clash-royale/meta-listesi-acik.webp", dark: "assets/images/clash-royale/meta-listesi-koyu.webp" }, alt: { tr: "Güncel meta destelerin listesi", en: "List of current meta decks" } }
+          { src: { light: "assets/images/clash-royale/oyuncu-analizi-acik.webp?v=2", dark: "assets/images/clash-royale/oyuncu-analizi-koyu.webp?v=2" }, alt: { tr: "Oyuncu analizi: kart seviyeleri ve eksikler", en: "Player analysis: card levels and what's missing" } },
+          { src: { light: "assets/images/clash-royale/deste-onerileri-acik.webp?v=2", dark: "assets/images/clash-royale/deste-onerileri-koyu.webp?v=2" }, alt: { tr: "Hesaba göre deste önerileri", en: "Deck recommendations for the player's account" } },
+          { src: { light: "assets/images/clash-royale/meta-listesi-acik.webp?v=2", dark: "assets/images/clash-royale/meta-listesi-koyu.webp?v=2" }, alt: { tr: "Güncel meta destelerin listesi", en: "List of current meta decks" } }
         ]
       }
     ]
