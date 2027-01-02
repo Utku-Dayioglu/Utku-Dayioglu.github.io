@@ -158,7 +158,7 @@ window.CONTENT = {
         title: { tr: "Beslenme Sayacı", en: "Beslenme Sayacı (Nutrition Tracker)" },
         category: "mobil",
         status: "done",
-        image: "assets/images/beslenme-sayaci/kapak.webp",   // Kart görseli, 16:9
+        image: { light: "assets/images/beslenme-sayaci/kapak-acik.webp", dark: "assets/images/beslenme-sayaci/kapak-koyu.webp" },   // Kart görseli, 16:9
         summary: {
           tr: "Günlük kalori ve makro besin takibi yapan Android uygulaması. Staj projem olarak geliştirdim. Üyelik ve internet gerektirmiyor, kayıtlar yalnızca telefonda duruyor.",
           en: "An Android app for tracking daily calories and macros. I developed it as my internship project. No account or internet needed; records stay only on the phone."
@@ -171,7 +171,7 @@ window.CONTENT = {
         solution: "",
         features: [
           { tr: "Günlük kalori, protein, karbonhidrat ve yağ takibi; takvimden gün seçme", en: "Daily calorie, protein, carb and fat tracking, with a calendar to pick any day" },
-          { tr: "11 kategoride 677 besin; arama, marka ve porsiyon seçimi", en: "677 foods in 11 categories, with search, brand and portion selection" },
+          { tr: "11 kategoride 675 besin; arama, marka ve porsiyon seçimi", en: "675 foods in 11 categories, with search, brand and portion selection" },
           { tr: "85 hazır menü ve kişisel menü oluşturma", en: "85 ready-made menus, plus custom menus" },
           { tr: "Yağ oranına ve aktiviteye göre kalori hedefi hesaplama", en: "Calorie target calculator based on body fat and activity" },
           { tr: "Yağ oranı, beden kitle indeksi, ideal kilo aralığı ve ölçüm geçmişi", en: "Body fat, BMI, ideal weight range and measurement history" },
@@ -180,14 +180,14 @@ window.CONTENT = {
         learnings: "",
         galleryStyle: "phone",                       // dikey telefon ekran görüntüleri
         gallery: [
-          { src: "assets/images/beslenme-sayaci/ekran-1.webp", alt: { tr: "Günlük ekranı: kalan kalori ve makrolar", en: "Daily log: remaining calories and macros" } },
-          { src: "assets/images/beslenme-sayaci/ekran-2.webp", alt: { tr: "Besin ekleme: kategoriler", en: "Adding food: categories" } },
-          { src: "assets/images/beslenme-sayaci/ekran-3.webp", alt: { tr: "Besin ekleme: peynir çeşitleri", en: "Adding food: cheese varieties" } },
-          { src: "assets/images/beslenme-sayaci/ekran-4.webp", alt: { tr: "Hazır menüler", en: "Ready-made menus" } },
-          { src: "assets/images/beslenme-sayaci/ekran-5.webp", alt: { tr: "Menü detayı: porsiyon ve malzemeler", en: "Menu details: servings and ingredients" } },
-          { src: "assets/images/beslenme-sayaci/ekran-6.webp", alt: { tr: "Vücut ölçümleri ve geçmişi", en: "Body measurements and history" } },
-          { src: "assets/images/beslenme-sayaci/ekran-7.webp", alt: { tr: "Görünüm seçimi: tasarım ve renk", en: "Appearance: layout and color" } },
-          { src: "assets/images/beslenme-sayaci/ekran-8.webp", alt: { tr: "Günlük ekranı, Pano tasarımı", en: "Daily log, Board layout" } }
+          { src: { light: "assets/images/beslenme-sayaci/ekran-1-acik.webp", dark: "assets/images/beslenme-sayaci/ekran-1-koyu.webp" }, alt: { tr: "Günlük ekranı: kalan kalori ve makrolar", en: "Daily log: remaining calories and macros" } },
+          { src: { light: "assets/images/beslenme-sayaci/ekran-2-acik.webp", dark: "assets/images/beslenme-sayaci/ekran-2-koyu.webp" }, alt: { tr: "Besin ekleme: kategoriler", en: "Adding food: categories" } },
+          { src: { light: "assets/images/beslenme-sayaci/ekran-3-acik.webp", dark: "assets/images/beslenme-sayaci/ekran-3-koyu.webp" }, alt: { tr: "Besin ekleme: peynir çeşitleri", en: "Adding food: cheese varieties" } },
+          { src: { light: "assets/images/beslenme-sayaci/ekran-4-acik.webp", dark: "assets/images/beslenme-sayaci/ekran-4-koyu.webp" }, alt: { tr: "Hazır menüler", en: "Ready-made menus" } },
+          { src: { light: "assets/images/beslenme-sayaci/ekran-5-acik.webp", dark: "assets/images/beslenme-sayaci/ekran-5-koyu.webp" }, alt: { tr: "Menü detayı: porsiyon ve malzemeler", en: "Menu details: servings and ingredients" } },
+          { src: { light: "assets/images/beslenme-sayaci/ekran-6-acik.webp", dark: "assets/images/beslenme-sayaci/ekran-6-koyu.webp" }, alt: { tr: "Vücut ölçümleri ve geçmişi", en: "Body measurements and history" } },
+          { src: { light: "assets/images/beslenme-sayaci/ekran-7-acik.webp", dark: "assets/images/beslenme-sayaci/ekran-7-koyu.webp" }, alt: { tr: "Görünüm seçimi: tasarım ve renk", en: "Appearance: layout and color" } },
+          { src: { light: "assets/images/beslenme-sayaci/ekran-8-acik.webp", dark: "assets/images/beslenme-sayaci/ekran-8-koyu.webp" }, alt: { tr: "Günlük ekranı, Pano tasarımı", en: "Daily log, Board layout" } }
         ]
       },
       {
@@ -227,7 +227,7 @@ window.CONTENT = {
         title: { tr: "Clash Royale Meta Analizörü ve Deste Asistanı", en: "Clash Royale Meta Analyzer & Deck Assistant" },
         category: "web",
         status: "ongoing",
-        image: "assets/images/clash-royale/kapak.webp",
+        image: { light: "assets/images/clash-royale/kapak-acik.webp", dark: "assets/images/clash-royale/kapak-koyu.webp" },
         summary: {
           tr: "Supercell API üzerinden dünya sıralamasındaki en iyi oyuncuların güncel meta destelerini çeken, oyuncunun kart envanteriyle eşleştirip yükseltme maliyetlerini hesaplayan bir web sitesi.",
           en: "A website that pulls the current meta decks of the world's top-ranked players through the Supercell API and matches them with the player's card inventory to calculate upgrade costs."
@@ -253,9 +253,9 @@ window.CONTENT = {
         ],
         learnings: "",
         gallery: [
-          { src: "assets/images/clash-royale/oyuncu-analizi.webp", alt: { tr: "Oyuncu analizi: kart seviyeleri ve eksikler", en: "Player analysis: card levels and what's missing" } },
-          { src: "assets/images/clash-royale/deste-onerileri.webp", alt: { tr: "Hesaba göre deste önerileri", en: "Deck recommendations for the player's account" } },
-          { src: "assets/images/clash-royale/meta-listesi.webp", alt: { tr: "Güncel meta destelerin listesi", en: "List of current meta decks" } }
+          { src: { light: "assets/images/clash-royale/oyuncu-analizi-acik.webp", dark: "assets/images/clash-royale/oyuncu-analizi-koyu.webp" }, alt: { tr: "Oyuncu analizi: kart seviyeleri ve eksikler", en: "Player analysis: card levels and what's missing" } },
+          { src: { light: "assets/images/clash-royale/deste-onerileri-acik.webp", dark: "assets/images/clash-royale/deste-onerileri-koyu.webp" }, alt: { tr: "Hesaba göre deste önerileri", en: "Deck recommendations for the player's account" } },
+          { src: { light: "assets/images/clash-royale/meta-listesi-acik.webp", dark: "assets/images/clash-royale/meta-listesi-koyu.webp" }, alt: { tr: "Güncel meta destelerin listesi", en: "List of current meta decks" } }
         ]
       }
     ]

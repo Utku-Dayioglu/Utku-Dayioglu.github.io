@@ -54,7 +54,7 @@
     var base = themeColor();
     if (!rgb) rgb = base;
     var c = rgbToHsl(rgb.r, rgb.g, rgb.b);
-    if (c.s < .12) {
+    if (c.s < .06) {
       // neredeyse gri: tema rengiyle karıştır
       var t = rgbToHsl(base.r, base.g, base.b);
       c = { h: t.h, s: t.s * .55 + c.s * .45, l: t.l * .5 + c.l * .5 };
@@ -74,7 +74,8 @@
       var r = data[i], g = data[i + 1], b = data[i + 2];
       var hsl = rgbToHsl(r, g, b);
       // Çok açık (beyaza yakın) ve çok koyu pikseller neredeyse sayılmaz
-      var w = .05 + hsl.s * (hsl.l > .12 && hsl.l < .86 ? 1 : .08);
+      // Koyu tema ekranlarının siyah zemini de uygulamanın canlı rengini bastırmasın
+      var w = hsl.l < .2 ? .002 : .05 + hsl.s * (hsl.l < .86 ? 1 : .08);
       var key = (r >> 4) << 8 | (g >> 4) << 4 | (b >> 4);
       var k = buckets.get(key);
       if (!k) { k = { r: 0, g: 0, b: 0, w: 0 }; buckets.set(key, k); }
@@ -164,13 +165,21 @@
       applyColor(r);
     }
 
+    // İlk renk geçişsiz konur, ışıma sonra belirir; sonraki renkler yumuşakça değişir
+    function setGlow(rgb) {
+      glow.style.backgroundColor = adjust(rgb);
+      if (glow.classList.contains("is-ready")) return;
+      void glow.offsetWidth;               // rengi sınıf eklenmeden önce uygulat
+      glow.classList.add("is-ready");
+    }
+
     function applyColor(r) {
       var item = images[r], token = ++colorToken;
-      if (item.color) { glow.style.backgroundColor = adjust(hexToRgb(item.color)); return; }
+      if (item.color) { setGlow(hexToRgb(item.color)); return; }
       var src = opts.srcOf ? opts.srcOf(item) : item.src;   // temaya göre değişen görsel olabilir
-      if (!src) { glow.style.backgroundColor = adjust(null); return; }
+      if (!src) { setGlow(null); return; }
       sampleColor(src).then(function (rgb) {
-        if (token === colorToken) glow.style.backgroundColor = adjust(rgb);
+        if (token === colorToken) setGlow(rgb);
       });
     }
 

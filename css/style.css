@@ -890,12 +890,11 @@ a.value:hover { color: var(--accent); }
   inset: -.5rem -1rem 1.5rem;
   z-index: -1;
   border-radius: 40%;
-  background-color: var(--accent);
   filter: blur(40px);
-  opacity: .6;
-  transition: background-color .5s ease;
+  opacity: 0;                 /* renk hazır olana kadar görünmez (önce başka renk yanıp sönmesin) */
 }
-:root[data-theme="dark"] .gallery-glow { opacity: .5; }
+.gallery-glow.is-ready { opacity: .6; transition: opacity .3s ease, background-color .5s ease; }
+:root[data-theme="dark"] .gallery-glow.is-ready { opacity: .5; }
 .gallery-viewport {
   overflow: hidden;
   border-radius: var(--radius);
