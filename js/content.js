@@ -127,8 +127,8 @@ window.CONTENT = {
         show: true,
         title: { tr: "LLM Destekli Antrenman Programı Üreticisi", en: "LLM-Powered Workout Program Generator" },
         text: {
-          tr: "Büyük dil modeliyle kişiye özel haftalık antrenman programı üreten ve programı kural tabanlı bir doğrulayıcıyla kontrol eden bir uygulama. Geliştirme sürüyor.",
-          en: "An app that generates personalized weekly workout programs with a large language model and checks them with a rule-based validator. Currently in development."
+          tr: "Kendi eğittiğim 4 milyar parametreli dil modeliyle haftalık antrenman programı yazan bir uygulama. Python'la geliştirdiğim doğrulayıcı kuralları kontrol edip hataları düzeltmesi için modele geri veriyor. Geliştirme sürüyor.",
+          en: "An app that writes weekly training programs with a 4-billion-parameter language model I fine-tuned. A rule-based validator I built in Python checks each program and sends any errors back to the model to fix. Currently in development."
         },
         link: ""
       }
@@ -192,12 +192,12 @@ window.CONTENT = {
         title: { tr: "LLM Destekli Antrenman Programı Üreticisi", en: "LLM-Powered Workout Program Generator" },
         category: "yapay-zeka",
         status: "ongoing",
-        image: "",
+        image: "assets/images/antrenman-programi/uygulama.jpg",
         summary: {
-          tr: "Kullanıcının hedefine, seviyesine, ekipmanına ve haftada gelebileceği gün sayısına göre büyük dil modeliyle (LLM) kişiye özel haftalık antrenman programı üreten bir uygulama. Bitirme tezim.",
-          en: "An app that uses a large language model (LLM) to generate a personalized weekly workout program based on the user's goal, level, equipment and available days. My graduation thesis."
+          tr: "Bitirme tezim. Haftalık antrenman programını kendi eğittiğim 4 milyar parametreli dil modeli yazıyor. Python'la geliştirdiğim doğrulayıcı kuralları kontrol edip hataları düzeltmesi için modele geri veriyor.",
+          en: "My bachelor's thesis. A 4-billion-parameter language model that I fine-tuned writes the weekly training program. A rule-based validator I built in Python checks it and sends any errors back to the model to fix."
         },
-        tech: ["Python", "LLM", { tr: "Kural tabanlı doğrulayıcı", en: "Rule-based validator" }, { tr: "Streamlit (planlanan arayüz)", en: "Streamlit (planned UI)" }, "pytest", "Git / GitHub"],
+        tech: ["Python", "PyTorch", "LoRA", "Hugging Face", "Ollama", "Gradio", { tr: "Kural tabanlı doğrulayıcı", en: "Rule-based validator" }, "pytest"],
         github: "",
         demo: "",
         note: { tr: "GitHub reposu henüz paylaşılmadı.", en: "The GitHub repository hasn't been published yet." },
@@ -208,7 +208,9 @@ window.CONTENT = {
         },
         features: [],
         learnings: "",
-        gallery: []
+        gallery: [
+          { src: "assets/images/antrenman-programi/uygulama.jpg", alt: { tr: "Uygulama ekranı: dört günlük program ve kas haritaları", en: "App screen: a four-day program with muscle maps" } }
+        ]
       },
       {
         title: { tr: "Clash Royale Meta Analizörü ve Deste Asistanı", en: "Clash Royale Meta Analyzer & Deck Assistant" },
