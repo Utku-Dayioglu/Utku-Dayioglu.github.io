@@ -61,12 +61,21 @@
     return '<a href="' + esc(url) + '" class="' + cls + '"' + ext + (extra || "") + ">" + inner + "</a>";
   }
 
+  // Görsel yolu düz metin ya da { light, dark } olabilir: aktif temanın yolunu döndür
+  function themeSrc(src) {
+    if (!src || typeof src !== "object") return src;
+    return root.getAttribute("data-theme") === "dark" ? (src.dark || src.light) : (src.light || src.dark);
+  }
+
   // Görsel: yol doluysa <img>, boşsa hiçbir şey
   var showImages = C.settings.showImages !== false;
   function media(src, alt) {
     if (!showImages) return "";                       // ayarlardan görseller kapalı
-    if (filled(src)) {
-      return '<div class="media"><img src="' + esc(src) + '" alt="' + esc(t(alt)) + '" loading="lazy" decoding="async"></div>';
+    var now = themeSrc(src);
+    if (filled(now)) {
+      // İki temalı görselde yollar saklanır; tema değişince applyTheme src'yi değiştirir
+      var both = typeof src === "object" ? ' data-light="' + esc(src.light || now) + '" data-dark="' + esc(src.dark || now) + '"' : "";
+      return '<div class="media"><img src="' + esc(now) + '"' + both + ' alt="' + esc(t(alt)) + '" loading="lazy" decoding="async"></div>';
     }
     return "";                                        // görsel eklenmemişse hiçbir şey gösterme
   }
@@ -410,6 +419,10 @@
     btn.innerHTML = icon(theme === "dark" ? "sun" : "moon");
     btn.setAttribute("aria-pressed", String(theme === "dark"));
     if (persist) save(KEYS.theme, theme);
+    // İki temalı görselleri (kart + açık galeri) sayfa yenilenmeden değiştir
+    document.querySelectorAll("img[data-light]").forEach(function (img) {
+      img.src = img.getAttribute(theme === "dark" ? "data-dark" : "data-light");
+    });
     if (activeCarousel) activeCarousel.refreshColor();
   }
 
@@ -573,7 +586,7 @@
     var p = C.projects.items[i], dialog = document.getElementById("project-modal");
     var slot = dialog.querySelector('[data-slot="modal"]');
     var features = (p.features || []).filter(function (f) { return filled(t(f)); });
-    var gallery = showImages ? (p.gallery || []).filter(function (g) { return filled(g.src); }) : [];
+    var gallery = showImages ? (p.gallery || []).filter(function (g) { return filled(themeSrc(g.src)); }) : [];
     var block = function (title, body) { return '<section class="modal-block"><h3>' + esc(title) + "</h3>" + body + "</section>"; };
 
     slot.innerHTML =
@@ -602,6 +615,7 @@
       interval: C.settings.galleryInterval,
       labels: { gallery: ui("gallery"), prev: ui("prev"), next: ui("next"), goTo: ui("goTo") },
       icons: { left: icon("left"), right: icon("right") },
+      srcOf: function (img) { return themeSrc(img.src); },
       renderMedia: function (img) { return media(img.src, img.alt); }
     });
 

@@ -110,7 +110,7 @@
   }
 
   /* ---------- Galeriyi oluştur ----------
-     images: [{ src, alt, color }]   opts: { autoplay, interval, labels, renderMedia } */
+     images: [{ src, alt, color }]   opts: { autoplay, interval, labels, srcOf, renderMedia } */
   function create(root, images, opts) {
     opts = opts || {};
     var L = opts.labels || {};
@@ -167,8 +167,9 @@
     function applyColor(r) {
       var item = images[r], token = ++colorToken;
       if (item.color) { glow.style.backgroundColor = adjust(hexToRgb(item.color)); return; }
-      if (!item.src) { glow.style.backgroundColor = adjust(null); return; }
-      sampleColor(item.src).then(function (rgb) {
+      var src = opts.srcOf ? opts.srcOf(item) : item.src;   // temaya göre değişen görsel olabilir
+      if (!src) { glow.style.backgroundColor = adjust(null); return; }
+      sampleColor(src).then(function (rgb) {
         if (token === colorToken) glow.style.backgroundColor = adjust(rgb);
       });
     }

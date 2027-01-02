@@ -10,6 +10,8 @@
    • Boş bırakılan alanlar ("" ya da []) sitede görünmez. Doldurunca kendiliğinden çıkar.
    • Görsel alanı boş ("") bırakılırsa o görsel sitede hiç görünmez.
      Görselleri assets/images/ klasörüne koy, yolunu "assets/images/dosya.jpg" diye yaz.
+     Görsel açık/koyu temaya göre değişsin istersen iki yol ver:
+     { light: "assets/images/acik.webp", dark: "assets/images/koyu.webp" }
    • Bir bölümü gizlemek için aşağıdaki "sections" içinde true → false yap.
    • Tırnak (") ve virgüllere (,) dikkat: biri eksik kalırsa site boş görünür.
    ===================================================================== */
@@ -192,7 +194,7 @@ window.CONTENT = {
         title: { tr: "LLM Destekli Antrenman Programı Üreticisi", en: "LLM-Powered Workout Program Generator" },
         category: "yapay-zeka",
         status: "ongoing",
-        image: "assets/images/antrenman-programi/uygulama.jpg",
+        image: { light: "assets/images/antrenman-programi/3-hafta-acik.webp", dark: "assets/images/antrenman-programi/3-hafta-koyu.webp" },   // site temasına göre değişir
         summary: {
           tr: "Bitirme tezim. Haftalık antrenman programını kendi eğittiğim 4 milyar parametreli dil modeli yazıyor. Python'la geliştirdiğim doğrulayıcı kuralları kontrol edip hataları düzeltmesi için modele geri veriyor.",
           en: "My bachelor's thesis. A 4-billion-parameter language model that I fine-tuned writes the weekly training program. A rule-based validator I built in Python checks it and sends any errors back to the model to fix."
@@ -209,7 +211,16 @@ window.CONTENT = {
         features: [],
         learnings: "",
         gallery: [
-          { src: "assets/images/antrenman-programi/uygulama.jpg", alt: { tr: "Uygulama ekranı: dört günlük program ve kas haritaları", en: "App screen: a four-day program with muscle maps" } }
+          { src: { light: "assets/images/antrenman-programi/3-hafta-acik.webp", dark: "assets/images/antrenman-programi/3-hafta-koyu.webp" },
+            alt: { tr: "Haftalık program ve günlerin kas haritaları", en: "Weekly program with a muscle map for each day" } },
+          { src: { light: "assets/images/antrenman-programi/4-gun-acik.webp", dark: "assets/images/antrenman-programi/4-gun-koyu.webp" },
+            alt: { tr: "Bir günün hareketleri, setleri ve çalışan kasları", en: "One day's exercises, sets and trained muscles" } },
+          { src: { light: "assets/images/antrenman-programi/2-program-yaziliyor-acik.webp", dark: "assets/images/antrenman-programi/2-program-yaziliyor-koyu.webp" },
+            alt: { tr: "Model programı yazarken canlı taslak", en: "Live draft while the model writes the program" } },
+          { src: { light: "assets/images/antrenman-programi/5-hareket-degistir-acik.webp", dark: "assets/images/antrenman-programi/5-hareket-degistir-koyu.webp" },
+            alt: { tr: "Bir hareketin yerine kurallara uyan seçenekler", en: "Rule-compliant alternatives for an exercise" } },
+          { src: { light: "assets/images/antrenman-programi/1-karsilama-acik.webp", dark: "assets/images/antrenman-programi/1-karsilama-koyu.webp" },
+            alt: { tr: "Karşılama ekranı", en: "Welcome screen" } }
         ]
       },
       {
